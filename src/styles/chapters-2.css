@@ -1,0 +1,524 @@
+/* Chapters IV, V, VI and VII */
+
+/* =========================================================
+   CHAPTER IV — THOSE WHO WALK BESIDE YOU
+========================================================= */
+.ch4 {
+  background: var(--paper);
+  color: var(--ink);
+}
+.ch4-head {
+  position: absolute;
+  top: calc(var(--nav-h) + 12px);
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+}
+.ch4-kicker { color: var(--crimson); }
+.ch4-subhead { color: rgba(23, 25, 28, 0.72); margin-top: 2px; }
+.ch4-counter { color: var(--ink); padding: 4px 10px; border: 1px solid rgba(23, 25, 28, 0.28); }
+
+.ch4-deck { position: relative; width: 100%; height: 100%; }
+.ch4-spread {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: calc(var(--nav-h) + 64px) var(--gutter) 44px;
+}
+.ch4-sheet {
+  position: absolute;
+  inset: calc(var(--nav-h) + 52px) clamp(14px, 3vw, 48px) 30px;
+  background: var(--tint);
+  border: 1px solid rgba(23, 25, 28, 0.14);
+  box-shadow: 0 24px 64px rgba(23, 25, 28, 0.1);
+  z-index: 1;
+}
+.ch4-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+}
+.ch4-c1 { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.ch4-c2 { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+.ch4-splash {
+  position: absolute;
+  left: 34%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(56vw, 760px);
+  opacity: 0.72;
+  z-index: 2;
+  pointer-events: none;
+}
+.ch4-splash-img { width: 100%; height: auto; }
+
+.ch4-names {
+  position: absolute;
+  left: var(--gutter);
+  top: 48%;
+  transform: translateY(-50%);
+  z-index: 4;
+  pointer-events: none;
+}
+.ch4-names-fg { z-index: 9; }
+.ch4-name-back {
+  font-size: clamp(68px, 12.5vw, 196px);
+  color: rgba(23, 25, 28, 0.16);
+}
+.ch4-name-front {
+  font-size: clamp(68px, 12.5vw, 196px);
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(23, 25, 28, 0.36);
+}
+
+.ch4-portrait-wrap {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: center;
+  height: min(76svh, 880px);
+  aspect-ratio: 1280 / 1165;
+  z-index: 6;
+}
+.ch4-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  will-change: transform;
+}
+
+.ch4-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 12;
+  white-space: nowrap;
+}
+.ch4-note-l { flex-direction: row-reverse; transform: translateX(-100%); }
+.ch4-note-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.ch4-note-rule { width: 32px; height: 1px; background: var(--ink); opacity: 0.45; transform-origin: left center; }
+.ch4-note-l .ch4-note-rule { transform-origin: right center; }
+.ch4-note-box {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 10px;
+  background: rgba(255, 249, 238, 0.9);
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+}
+.ch4-note-box b { font-size: 9px; color: var(--accent); }
+
+.ch4-dossier {
+  position: absolute;
+  right: clamp(28px, 4.5vw, 72px);
+  bottom: clamp(44px, 7vh, 84px);
+  width: min(26vw, 350px);
+  padding: 20px 22px;
+  background: rgba(255, 249, 238, 0.92);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 18px 40px rgba(23, 25, 28, 0.12);
+  z-index: 14;
+}
+.ch4-file { color: var(--accent); font-size: 10px; margin-bottom: 6px; }
+.ch4-dname { font-size: clamp(26px, 2.8vw, 42px); color: var(--ink); }
+.ch4-role { color: rgba(23, 25, 28, 0.6); font-size: 10px; margin: 4px 0 12px; }
+.ch4-desc { font-size: clamp(15px, 1vw, 17px); line-height: 1.55; }
+
+/* Group Finale */
+.ch4-finale {
+  position: absolute;
+  inset: 0;
+  background: var(--parchment);
+  padding: calc(var(--nav-h) + 48px) var(--gutter) 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(22px, 3.8vh, 44px);
+}
+.ch4-finale-head { text-align: center; }
+.ch4-finale-title { font-size: clamp(34px, 5.4vw, 82px); color: var(--ink); }
+.ch4-finale-sub { margin-top: 6px; font-size: clamp(16px, 1.3vw, 22px); color: rgba(23, 25, 28, 0.78); }
+
+.ch4-group {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(-24px, -2vw, -10px);
+}
+.ch4-group-fig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(20vw, 300px);
+}
+.ch4-gf-gallica { transform: translateY(-10%) scale(0.84); }
+.ch4-gf-protagonist { z-index: 4; transform: scale(1.06); }
+.ch4-group-img { width: 100%; height: auto; max-height: 54svh; object-fit: contain; }
+.ch4-group-cap { margin-top: 8px; font-size: 9px; color: rgba(23, 25, 28, 0.72); text-align: center; }
+
+@media (max-width: 768px) {
+  .ch4 { height: auto; overflow: visible; padding-bottom: 48px; }
+  .ch4-head { position: relative; top: 0; padding: calc(var(--nav-h) + 20px) var(--gutter) 16px; }
+  .ch4-counter { display: none; }
+  .ch4-deck { height: auto; display: flex; flex-direction: column; gap: 36px; padding: 0 var(--gutter); }
+  .ch4-spread { position: relative; inset: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .ch4-sheet { inset: 0; }
+  .ch4-names, .ch4-note, .ch4-splash { display: none; }
+  .ch4-portrait-wrap { height: 42svh; width: 100%; }
+  .ch4-dossier { position: relative; right: auto; bottom: auto; width: 100%; }
+  .ch4-finale { position: relative; inset: auto; padding: 36px 0 12px; gap: 24px; }
+  .ch4-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-height: none; }
+  .ch4-group-fig { width: 100%; transform: none !important; }
+  .ch4-group-fig:last-child { grid-column: 1 / -1; max-width: 56%; justify-self: center; }
+}
+
+/* =========================================================
+   CHAPTER V — THE POWER WITHIN
+========================================================= */
+.ch5 {
+  background: var(--teal);
+  color: var(--ivory);
+}
+.ch5-field { pointer-events: none; z-index: 1; }
+.ch5-field-teal { background: radial-gradient(circle at 30% 40%, var(--turquoise), #1e736b 85%); }
+.ch5-field-crimson { background: radial-gradient(circle at 70% 45%, var(--crimson), #4e1c24 85%); opacity: 0; }
+.ch5-field-indigo { background: radial-gradient(circle at 50% 50%, var(--indigo), var(--navy) 85%); opacity: 0; }
+.ch5-mist-bg { position: absolute; inset: 0; z-index: 2; opacity: 0.22; pointer-events: none; }
+
+.ch5-stage-inner { z-index: 6; display: grid; place-items: center; }
+
+.ch5-face {
+  position: relative;
+  width: min(56vw, 520px);
+  aspect-ratio: 850 / 780;
+  display: flex;
+  z-index: 4;
+  box-shadow: 0 24px 80px rgba(16, 26, 44, 0.35);
+}
+.ch5-strip {
+  flex: 1;
+  height: 100%;
+  background-image: url("/assets/images/characters/archetype-face.webp");
+  background-size: 700% 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.ch5-frags {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 7;
+}
+.ch5-frag { position: absolute; width: clamp(110px, 16vw, 240px); aspect-ratio: 1; overflow: hidden; }
+.ch5-f2 { width: clamp(150px, 22vw, 310px); aspect-ratio: 2.2 / 1; }
+
+.ch5-awaken-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 9;
+  pointer-events: none;
+}
+.ch5-awaken {
+  font-size: clamp(64px, 16vw, 236px);
+  color: var(--ivory);
+  text-shadow: 0 12px 44px rgba(23, 25, 28, 0.55);
+}
+
+.ch5-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(44px, 7vh, 72px);
+  z-index: 14;
+  max-width: min(44vw, 520px);
+}
+.ch5-kicker { color: var(--gold); margin-bottom: 6px; }
+.ch5-title { font-size: clamp(34px, 5vw, 72px); color: var(--ivory); margin-bottom: 12px; }
+.ch5-nar { font-size: clamp(15px, 1.05vw, 18px); color: var(--parchment); line-height: 1.6; }
+
+.ch5-video-box {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46vw, 700px);
+  z-index: 16;
+  opacity: 0;
+}
+.ch5-video-brush {
+  position: absolute;
+  inset: -14% -8%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.78;
+}
+.ch5-brush-img { width: 100%; height: 100%; object-fit: fill; }
+.ch5-video-mask {
+  padding: 10px;
+  background: var(--ink);
+  border: 1px solid rgba(197, 155, 87, 0.55);
+  box-shadow: 0 28px 80px rgba(16, 26, 44, 0.6);
+}
+.ch5-flash { background: var(--ivory); z-index: 50; opacity: 0; pointer-events: none; }
+
+@media (max-width: 768px) {
+  .ch5-face { width: 84vw; }
+  .ch5-copy { bottom: auto; top: calc(var(--nav-h) + 18px); max-width: 90vw; }
+  .ch5-nar { font-size: 14px; line-height: 1.5; }
+  .ch5-video-box { right: auto; left: 50%; top: auto; bottom: 58px; transform: translateX(-50%); width: 92vw; }
+}
+
+/* =========================================================
+   CHAPTER VI — THE WEIGHT OF A KINGDOM
+========================================================= */
+.ch6 {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.ch6-plates { z-index: 1; will-change: transform; }
+.ch6-dawn { opacity: 0; }
+.ch6-fogs { z-index: 3; pointer-events: none; }
+.ch6-fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 36vh;
+  background: radial-gradient(ellipse at center, rgba(16, 26, 44, 0.65), transparent 72%);
+}
+.ch6-fog-1 { top: 8vh; }
+.ch6-fog-2 { top: 38vh; background: radial-gradient(ellipse at center, rgba(89, 88, 165, 0.22), transparent 72%); }
+.ch6-fog-3 { bottom: 6vh; }
+.ch6-motes { z-index: 4; }
+
+.ch6-lantern {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300vmax;
+  height: 300vmax;
+  margin: -150vmax 0 0 -150vmax;
+  background: radial-gradient(circle at center, transparent 6%, rgba(16, 26, 44, 0.55) 16%, rgba(16, 26, 44, 0.94) 30%);
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ch6-poetry {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + 14vh);
+  width: min(46vw, 560px);
+  z-index: 12;
+  display: grid;
+}
+.ch6-line {
+  grid-area: 1 / 1;
+  font-size: clamp(22px, 2.3vw, 36px);
+  line-height: 1.4;
+  color: var(--ivory);
+  opacity: 0;
+  text-shadow: 0 2px 18px rgba(16, 26, 44, 0.9);
+}
+
+.ch6-title-wrap {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(44px, 8vh, 84px);
+  text-align: right;
+  z-index: 14;
+}
+.ch6-kicker { color: var(--gold); margin-bottom: 10px; }
+.ch6-title { font-size: clamp(40px, 7.6vw, 118px); color: var(--ivory); }
+.ch6-title .tline { justify-content: flex-end; }
+.ch6-callback { margin-top: 12px; font-size: clamp(16px, 1.3vw, 22px); color: var(--parchment); opacity: 0; }
+
+@media (max-width: 768px) {
+  .ch6-poetry { width: 88vw; top: calc(var(--nav-h) + 28px); }
+  .ch6-title-wrap { left: var(--gutter); right: var(--gutter); text-align: left; bottom: 68px; }
+  .ch6-title .tline { justify-content: flex-start; }
+  .ch6-title { font-size: clamp(28px, 10vw, 46px); }
+}
+
+/* =========================================================
+   CHAPTER VII — THE ROYAL TOURNAMENT
+========================================================= */
+.ch7 {
+  background: var(--ink);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+}
+.ch7-echo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.ch7-echo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 155, 87, 0.35);
+}
+.ch7-er1 { width: min(68vmin, 680px); height: min(68vmin, 680px); }
+.ch7-er2 { width: min(86vmin, 880px); height: min(86vmin, 880px); border-style: solid; border-color: rgba(89, 88, 165, 0.3); }
+
+.ch7-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  margin: -70vmax 0 0 -70vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(197, 155, 87, 0.12) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 14%, #000 32%, transparent 64%);
+  mask-image: radial-gradient(circle, transparent 14%, #000 32%, transparent 64%);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ch7-lead {
+  position: absolute;
+  top: calc(var(--nav-h) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 16;
+}
+.ch7-lead-hair { position: static; width: 1px; height: 34px; transform-origin: top center; }
+.ch7-kicker { color: var(--gold); }
+
+.ch7-stage-layers { display: grid; place-items: center; z-index: 6; }
+
+.ch7-banner {
+  position: absolute;
+  top: 0;
+  width: clamp(18px, 3vw, 44px);
+  height: 76svh;
+  z-index: 3;
+}
+.ch7-banner-l { left: var(--gutter); background: linear-gradient(to bottom, var(--crimson), rgba(168, 79, 89, 0)); }
+.ch7-banner-r { right: var(--gutter); background: linear-gradient(to bottom, var(--indigo), rgba(89, 88, 165, 0)); }
+
+.ch7-sheet {
+  position: absolute;
+  width: min(46vw, 620px);
+  height: min(68svh, 740px);
+  z-index: 3;
+}
+.ch7-sheet-1 { background: rgba(241, 235, 221, 0.08); transform: rotate(-3deg); border: 1px solid rgba(241, 235, 221, 0.16); }
+.ch7-sheet-2 { background: rgba(220, 208, 185, 0.06); transform: rotate(2.5deg); border: 1px solid rgba(197, 155, 87, 0.25); }
+
+.ch7-frame {
+  position: relative;
+  height: min(62svh, 700px);
+  aspect-ratio: 957 / 1080;
+  padding: 12px;
+  border: 1px solid rgba(197, 155, 87, 0.65);
+  background: var(--navy);
+  z-index: 7;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+}
+.ch7-matte { width: 100%; height: 100%; padding: 8px; border: 1px solid rgba(255, 249, 238, 0.18); }
+.ch7-key-clip { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.ch7-keyart { width: 100%; height: 100%; object-fit: cover; }
+
+.ch7-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--ink);
+  z-index: 4;
+}
+.ch7-door-l { left: 0; transform-origin: left center; border-right: 1px solid var(--gold); }
+.ch7-door-r { right: 0; transform-origin: right center; border-left: 1px solid var(--gold); }
+
+.ch7-fc {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.ch7-fc-tl { top: -5px; left: -5px; border-width: 1px 0 0 1px; }
+.ch7-fc-tr { top: -5px; right: -5px; border-width: 1px 1px 0 0; }
+.ch7-fc-bl { bottom: -5px; left: -5px; border-width: 0 0 1px 1px; }
+.ch7-fc-br { bottom: -5px; right: -5px; border-width: 0 1px 1px 0; }
+
+.ch7-title-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96vw;
+  text-align: center;
+  pointer-events: none;
+}
+.ch7-title-wrap-back { top: 15vh; z-index: 4; }
+.ch7-title-wrap-front { bottom: 16vh; z-index: 12; }
+.ch7-title { font-size: clamp(40px, 8.6vw, 134px); }
+.ch7-title .tline { justify-content: center; }
+.ch7-title-back { font-size: clamp(46px, 10.2vw, 156px); color: rgba(241, 235, 221, 0.42); }
+.ch7-title-front { color: var(--ivory); text-shadow: 0 10px 36px rgba(23, 25, 28, 0.85); }
+
+.ch7-medallions { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+.ch7-medallion {
+  position: absolute;
+  width: clamp(78px, 9.5vw, 136px);
+  height: clamp(78px, 9.5vw, 136px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: var(--navy);
+}
+.ch7-m1 { left: 10vw; top: 20vh; }
+.ch7-m2 { right: 10vw; top: 22vh; }
+.ch7-m3 { left: 7vw; top: 52vh; border-radius: 0; transform: rotate(45deg); }
+.ch7-m3 img { transform: rotate(-45deg) scale(1.38); }
+.ch7-m4 { right: 7vw; top: 52vh; border-radius: 0; transform: rotate(45deg); }
+.ch7-m4 img { transform: rotate(-45deg) scale(1.38); }
+.ch7-m5 { left: 10vw; bottom: max(11vh, 84px); }
+.ch7-m6 { right: 10vw; bottom: max(11vh, 84px); }
+
+.ch7-end-card {
+  position: relative;
+  z-index: 25;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  pointer-events: none;
+  opacity: 0;
+}
+.ch7-end-title { font-size: clamp(46px, 9.4vw, 148px); color: var(--ivory); }
+.ch7-end-title .tline { justify-content: center; }
+.ch7-end-line { position: static; width: clamp(140px, 24vw, 320px); height: 2px; transform-origin: center center; }
+.ch7-flash { background: var(--ivory); z-index: 40; opacity: 0; pointer-events: none; }
+
+@media (max-width: 768px) {
+  .ch7-frame { height: 48svh; }
+  .ch7-title { font-size: clamp(34px, 12vw, 56px); }
+  .ch7-medallion { width: 68px; height: 68px; }
+  .ch7-m5, .ch7-m6 { display: none; }
+}

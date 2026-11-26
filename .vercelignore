@@ -1,0 +1,8 @@
+source-assets
+screens
+.playwright-mcp
+scripts
+tsconfig.tsbuildinfo
+*.md
+.next
+node_modules

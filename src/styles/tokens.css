@@ -1,0 +1,46 @@
+/* Central design tokens — palette, type, motion. */
+
+/* Licensed faces are only referenced through local(): nothing is hosted, no 404s.
+   If the visitor (or a licensed drop-in, see FONTS.md) provides them, they win. */
+@font-face {
+  font-family: "Juana";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Juana Black"), local("Juana-Black"), local("JuanaBlack");
+}
+@font-face {
+  font-family: "Frontage";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Frontage Bold"), local("Frontage-Bold"), local("FrontagePro-Bold"), local("Frontage Pro Bold");
+}
+
+:root {
+  /* palette */
+  --parchment: #f1ebdd;
+  --paper: #dcd0b9;
+  --ink: #17191c;
+  --navy: #101a2c;
+  --teal: #39b7a9;
+  --turquoise: #58d1c2;
+  --indigo: #5958a5;
+  --gold: #c59b57;
+  --crimson: #a84f59;
+  --ivory: #fff9ee;
+
+  /* type roles */
+  --font-display: "Juana", var(--ff-gloock), "Times New Roman", serif;
+  --font-body: Cambria, var(--ff-caladea), Georgia, serif;
+  --font-accent: "Frontage", var(--ff-cinzel), Georgia, serif;
+  --font-japanese: var(--ff-notojp), "Noto Sans JP", sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --nav-h: 60px;
+  --gutter: clamp(18px, 3.2vw, 56px);
+  --vh: 100svh;
+}

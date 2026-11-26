@@ -1,0 +1,697 @@
+/* Prologue, Chapters I, II and III */
+
+/* =========================================================
+   PROLOGUE — A CROWN IN THE DISTANCE
+========================================================= */
+.prl {
+  background: var(--parchment);
+  color: var(--ink);
+}
+.prl-header {
+  position: absolute;
+  top: calc(var(--nav-h) + 12px);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  z-index: 15;
+}
+.prl-kicker { color: rgba(23, 25, 28, 0.72); }
+.prl-subhead { color: rgba(23, 25, 28, 0.54); text-align: right; }
+
+.prl-intro-hair {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: rgba(197, 155, 87, 0.38);
+  transform-origin: left center;
+  z-index: 6;
+}
+.prl-ih-t { top: calc(var(--nav-h) + 42px); }
+.prl-ih-b { bottom: clamp(22px, 4vh, 42px); transform-origin: right center; }
+
+.prl-sheets {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.prl-sheet {
+  position: absolute;
+  width: min(68vw, 1080px);
+  height: min(68svh, 740px);
+}
+.prl-sheet-a {
+  background: var(--paper);
+  transform: translate(-2%, 1%) rotate(-1.5deg);
+  clip-path: polygon(0 2%, 98% 0, 100% 97%, 2% 100%);
+}
+.prl-sheet-b {
+  background: var(--ivory);
+  transform: translate(2.5%, -1.5%) rotate(1.2deg);
+  box-shadow: 0 24px 60px rgba(23, 25, 28, 0.09);
+}
+.prl-sheet-c {
+  border: 1px solid rgba(197, 155, 87, 0.45);
+  transform: translate(0.5%, 2.5%) rotate(-0.6deg);
+}
+
+.prl-plate {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: min(62vw, 1080px);
+  max-height: min(62svh, 740px);
+  display: flex;
+  flex-direction: column;
+  z-index: 8;
+}
+.prl-plate-mask {
+  width: 100%;
+  aspect-ratio: 1440 / 1036;
+  max-height: min(62svh, 740px);
+  overflow: hidden;
+  transform-origin: center center;
+  box-shadow: 0 28px 70px rgba(16, 26, 44, 0.16);
+  background: var(--navy);
+}
+.prl-plate-inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+.prl-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.prl-plate-cap {
+  margin-bottom: 8px;
+  text-align: right;
+  color: rgba(23, 25, 28, 0.62);
+  font-size: 10px;
+}
+
+.prl-orn-wrap {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(74vw, 1220px);
+  height: min(72svh, 820px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+.prl-orn { opacity: 0.72; }
+.prl-orn-h1 { left: 0; right: 0; top: 8%; height: 1px; transform-origin: left center; }
+.prl-orn-h2 { left: 0; right: 0; bottom: 8%; height: 1px; transform-origin: right center; }
+.prl-orn-v1 { top: 0; bottom: 0; left: 4%; width: 1px; transform-origin: top center; }
+.prl-orn-v2 { top: 0; bottom: 0; right: 4%; width: 1px; transform-origin: bottom center; }
+.prl-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.prl-c-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.prl-c-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.prl-c-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.prl-c-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+.prl-title-stage {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14vh, 17vh, 20vh);
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
+  width: 96vw;
+}
+.prl-title-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  transform-origin: center center;
+}
+.prl-title {
+  grid-area: 1 / 1;
+  font-size: clamp(54px, 14.2vw, 224px);
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+}
+.prl-title-crimson { color: var(--crimson); }
+.prl-title-teal { color: var(--teal); }
+.prl-title-ink { color: var(--ink); position: relative; z-index: 2; }
+.prl-refantazio {
+  margin-top: clamp(6px, 1vh, 14px);
+  color: var(--ink);
+  letter-spacing: 0.34em;
+}
+
+.prl-copy {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(72px, 9.5vh, 102px);
+  z-index: 22;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.prl-sub { color: var(--ink); font-size: clamp(10px, 0.85vw, 13px); letter-spacing: 0.24em; }
+.prl-lit { color: rgba(23, 25, 28, 0.84); font-size: clamp(15px, 1.15vw, 19px); max-width: 34ch; text-align: right; }
+
+.prl-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.prl-cue-line {
+  width: 1px;
+  height: 36px;
+  background: var(--gold);
+  animation: cueBob 2s ease-in-out infinite;
+}
+@keyframes cueBob {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .prl-subhead, .prl-orn-wrap { display: none; }
+  .prl-plate { width: 90vw; top: 41%; }
+  .prl-sheet { width: 88vw; height: 42svh; }
+  .prl-title-stage { bottom: 23vh; }
+  .prl-copy { flex-direction: column; align-items: center; text-align: center; bottom: 72px; gap: 8px; }
+  .prl-lit { text-align: center; font-size: 14px; }
+}
+
+/* =========================================================
+   CHAPTER I — EUCHRONIA
+========================================================= */
+.ch1 {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.ch1-pano {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 114svh;
+  width: max(124vw, calc(114svh * 2500 / 1440));
+  z-index: 1;
+  overflow: hidden;
+}
+.ch1-band {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.ch1-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 769px) {
+  .ch1-band-sky {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 45%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 45%);
+  }
+  .ch1-band-arch {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 38%, #000 72%, transparent 86%);
+    mask-image: linear-gradient(to bottom, transparent 25%, #000 38%, #000 72%, transparent 86%);
+  }
+  .ch1-band-street {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 68%, #000 82%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 68%, #000 82%, #000 100%);
+  }
+}
+@media (max-width: 768px) {
+  .ch1-band-sky, .ch1-band-street { display: none; }
+}
+
+.ch1-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.ch1-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ch1-pin-l { flex-direction: row-reverse; transform: translateX(-100%); }
+.ch1-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(197, 155, 87, 0.24);
+  flex: none;
+}
+.ch1-rule {
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left center;
+}
+.ch1-pin-l .ch1-rule { transform-origin: right center; }
+.ch1-pin-t {
+  padding: 4px 10px;
+  background: rgba(16, 26, 44, 0.82);
+  border: 1px solid rgba(197, 155, 87, 0.42);
+  color: var(--ivory);
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.ch1-edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(48vw, 660px);
+  background: linear-gradient(to right, rgba(16, 26, 44, 0.92) 0%, rgba(16, 26, 44, 0.72) 64%, transparent 100%);
+  z-index: 8;
+  pointer-events: none;
+}
+.ch1-dust { z-index: 9; }
+
+.ch1-editorial {
+  position: relative;
+  z-index: 12;
+  max-width: min(44vw, 560px);
+  padding: calc(var(--nav-h) + 5vh) 0 0 var(--gutter);
+}
+.ch1-kicker { color: var(--gold); margin-bottom: 10px; }
+.ch1-title {
+  font-size: clamp(50px, 8.8vw, 134px);
+  color: var(--ivory);
+  text-shadow: 0 8px 32px rgba(16, 26, 44, 0.65);
+}
+.ch1-col {
+  margin-top: clamp(18px, 3vh, 32px);
+  padding: 18px 20px;
+  background: rgba(16, 26, 44, 0.68);
+  border-left: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ch1-nar {
+  font-size: clamp(16px, 1.1vw, 19px);
+  line-height: 1.65;
+  color: var(--parchment);
+}
+.ch1-flood { z-index: 30; }
+
+@media (max-width: 768px) {
+  .ch1-edge { width: 100%; background: linear-gradient(to bottom, rgba(16, 26, 44, 0.92) 0%, rgba(16, 26, 44, 0.68) 48%, rgba(16, 26, 44, 0.2) 100%); }
+  .ch1-editorial { max-width: 92vw; padding: calc(var(--nav-h) + 20px) var(--gutter) 0; }
+  .ch1-title { font-size: clamp(36px, 12.2vw, 62px); }
+  .ch1-labels { display: none; }
+}
+
+/* =========================================================
+   CHAPTER II — THE ROYAL MAGIC
+========================================================= */
+.ch2 {
+  background: var(--navy);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+}
+.ch2-bloom { z-index: 1; }
+
+.ch2-title-layer {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+}
+.ch2-kicker { color: var(--gold); margin-bottom: 10px; }
+.ch2-title {
+  font-size: clamp(48px, 9.2vw, 140px);
+  line-height: 0.9;
+  color: rgba(255, 249, 238, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ch2-t1, .ch2-t2 { display: block; will-change: transform; }
+
+.ch2-nar-col {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(19vw, 268px);
+  z-index: 14;
+}
+.ch2-nar-l { left: var(--gutter); }
+.ch2-nar-r { right: var(--gutter); text-align: right; }
+.ch2-nar {
+  font-size: clamp(15px, 1.05vw, 18px);
+  color: var(--parchment);
+  line-height: 1.65;
+  text-shadow: 0 2px 12px rgba(16, 26, 44, 0.9);
+}
+
+.ch2-crest {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vmin, 760px);
+  height: min(76vmin, 760px);
+  transform: translate(-50%, -50%);
+  z-index: 22;
+  pointer-events: none;
+}
+.ch2-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.ch2-r1 { border: 1px solid rgba(197, 155, 87, 0.55); }
+.ch2-r2 {
+  inset: 4%;
+  background: repeating-conic-gradient(from 0deg, rgba(197, 155, 87, 0.52) 0deg 2deg, transparent 2deg 6deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 67%, #000 67.5%, #000 69%, transparent 69.5%);
+  mask-image: radial-gradient(circle, transparent 67%, #000 67.5%, #000 69%, transparent 69.5%);
+}
+.ch2-r3 { inset: 11%; border: 1px solid rgba(88, 209, 194, 0.38); }
+.ch2-r4 { inset: 14%; }
+.ch2-tick {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 50%;
+  transform-origin: center bottom;
+}
+.ch2-tick::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 6px;
+  background: rgba(197, 155, 87, 0.52);
+}
+.ch2-tick.is-major::before {
+  height: 14px;
+  width: 1.5px;
+  background: var(--gold);
+}
+.ch2-r5 { inset: 22%; border: 1px solid rgba(197, 155, 87, 0.35); }
+.ch2-roman {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 50%;
+  width: 0;
+  transform-origin: center bottom;
+}
+.ch2-roman i {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  color: var(--gold);
+  transform: translate(-50%, 6px);
+}
+.ch2-r6 { inset: 31%; border: 1px solid rgba(255, 249, 238, 0.2); }
+.ch2-glyph {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 50%;
+  width: 0;
+  transform-origin: center bottom;
+  font-size: 8px;
+  color: rgba(255, 249, 238, 0.65);
+  letter-spacing: 0;
+}
+.ch2-lattice {
+  inset: 26%;
+  border-radius: 0;
+  border: 1px solid rgba(197, 155, 87, 0.25);
+  transform: rotate(45deg);
+}
+
+.ch2-insig {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+.ch2-in-n { top: -14px; left: 50%; transform: translateX(-50%); }
+.ch2-in-s { bottom: -14px; left: 50%; transform: translateX(-50%); }
+.ch2-in-e { right: -14px; top: 50%; transform: translateY(-50%); }
+.ch2-in-w { left: -14px; top: 50%; transform: translateY(-50%); }
+.ch2-sig {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: var(--gold);
+}
+.ch2-sig-crown { clip-path: polygon(8% 82%, 18% 26%, 38% 54%, 50% 18%, 62% 54%, 82% 26%, 92% 82%); }
+.ch2-sig-star { clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); }
+.ch2-sig-blade { clip-path: polygon(50% 0%, 62% 28%, 54% 72%, 72% 72%, 72% 80%, 54% 80%, 54% 100%, 46% 100%, 46% 80%, 28% 80%, 28% 72%, 46% 72%, 38% 28%); }
+.ch2-sig-eye { clip-path: polygon(50% 18%, 88% 50%, 50% 82%, 12% 50%); }
+
+/* Expanding circular window handoff to Chapter III */
+.ch2-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 146vmax;
+  height: 146vmax;
+  margin: -73vmax 0 0 -73vmax;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 20;
+  border: 2px solid rgba(197, 155, 87, 0.72);
+  will-change: transform;
+  pointer-events: none;
+}
+.ch2-win-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: 100svh;
+  margin: -50svh 0 0 -50vw;
+  will-change: transform;
+}
+.ch2-win-img { object-position: center center; }
+
+@media (max-width: 768px) {
+  .ch2-crest { width: min(86vw, 380px); height: min(86vw, 380px); }
+  .ch2-nar-col {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    transform: none;
+    text-align: left;
+  }
+  .ch2-nar-l { top: calc(var(--nav-h) + 18px); }
+  .ch2-nar-r { top: auto; bottom: 72px; text-align: left; }
+  .ch2-title { font-size: clamp(38px, 13vw, 62px); }
+}
+
+/* =========================================================
+   CHAPTER III — BEYOND THE HORIZON
+========================================================= */
+.ch3 {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.ch3-sky-drift {
+  position: absolute;
+  inset: 0;
+  width: 240vw;
+  z-index: 1;
+  pointer-events: none;
+}
+.ch3-wisp {
+  position: absolute;
+  height: 28vh;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(88, 209, 194, 0.14), transparent 70%);
+}
+.ch3-wisp-1 { left: 25vw; top: 14vh; width: 45vw; }
+.ch3-wisp-2 { left: 105vw; top: 26vh; width: 55vw; }
+.ch3-wisp-3 { left: 185vw; top: 12vh; width: 50vw; }
+
+.ch3-horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(197, 155, 87, 0.4);
+  z-index: 16;
+  pointer-events: none;
+}
+.ch3-fg-drift {
+  position: absolute;
+  inset: 0;
+  width: 280vw;
+  z-index: 18;
+  pointer-events: none;
+}
+.ch3-strip {
+  position: absolute;
+  bottom: 0;
+  height: 8vh;
+  width: 26vw;
+  background: rgba(241, 235, 221, 0.08);
+  border-top: 1px solid rgba(197, 155, 87, 0.3);
+}
+.ch3-strip-1 { left: 90vw; }
+.ch3-strip-2 { left: 210vw; }
+
+.ch3-track {
+  position: relative;
+  display: flex;
+  height: 100svh;
+  width: max-content;
+  z-index: 10;
+  will-change: transform;
+}
+.ch3-panel {
+  position: relative;
+  height: 100svh;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-h) + 20px) var(--gutter);
+}
+
+/* Panel 1 — Crystal Vale (matches Chapter II handoff) */
+.ch3-p-vale { width: 100vw; padding: 0; }
+.ch3-vale-img { object-position: center center; }
+.ch3-vale-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 26, 44, 0.72) 0%, transparent 55%);
+  z-index: 2;
+}
+.ch3-vale-head {
+  position: relative;
+  z-index: 4;
+  align-self: end;
+  justify-self: start;
+  padding: 0 var(--gutter) 12vh;
+}
+.ch3-kicker { color: var(--gold); margin-bottom: 10px; }
+.ch3-title {
+  font-size: clamp(50px, 9.6vw, 148px);
+  color: var(--ivory);
+  text-shadow: 0 8px 34px rgba(16, 26, 44, 0.85);
+}
+
+/* Panel 2 — Ivory Route */
+.ch3-p-route {
+  width: 72vw;
+  background: var(--ivory);
+  color: var(--ink);
+}
+.ch3-route-body { width: min(52vw, 720px); display: flex; flex-direction: column; gap: 40px; }
+.ch3-route-quote { font-size: clamp(24px, 2.5vw, 38px); line-height: 1.35; }
+.ch3-route-map { position: relative; padding-top: 22px; }
+.ch3-route-line {
+  height: 2px;
+  border-top: 2px dotted var(--gold);
+  transform-origin: left center;
+}
+.ch3-places {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ch3-place {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  color: rgba(23, 25, 28, 0.78);
+}
+.ch3-place i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+/* Panel 3 — Desert Road */
+.ch3-p-desert { width: 64vw; background: var(--navy); }
+.ch3-desert-card { width: min(48vw, 680px); transform: rotate(-1.8deg); }
+.ch3-desert-frame { overflow: hidden; border: 1px solid rgba(197, 155, 87, 0.4); }
+.ch3-desert-img { width: 112%; max-width: none; height: auto; }
+.ch3-desert-card figcaption { margin-top: 12px; color: var(--paper); font-size: 10px; }
+
+/* Panel 4 — Highlight: Gauntlet Runner */
+.ch3-p-runner { width: 92vw; background: #132234; padding-bottom: 68px; }
+.ch3-runner-stage { width: min(74vw, 1180px); position: relative; }
+.ch3-runner-mask {
+  width: 100%;
+  aspect-ratio: 2500 / 1560;
+  max-height: 64svh;
+  overflow: hidden;
+  transform-origin: center center;
+}
+.ch3-runner-inner { width: 100%; height: 100%; transform-origin: center center; }
+.ch3-runner-img { width: 100%; height: 100%; object-fit: cover; }
+.ch3-runner-cap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ch3-runner-h { font-size: clamp(24px, 3.2vw, 48px); color: var(--turquoise); }
+.ch3-runner-p { max-width: 40ch; color: var(--parchment); }
+
+/* Panel 5 — World Map */
+.ch3-p-map { width: 62vw; background: var(--parchment); color: var(--ink); }
+.ch3-map-card { width: min(44vw, 640px); }
+.ch3-map-img { width: 100%; height: auto; border: 1px solid rgba(23, 25, 28, 0.25); }
+.ch3-map-lit { margin-top: 16px; font-size: clamp(17px, 1.3vw, 22px); }
+
+/* Panel 6 — Story Trailer */
+.ch3-p-video { width: 86vw; background: var(--ink); }
+.ch3-video-wrap { width: min(74vw, 1140px); }
+.ch3-video-label { color: var(--gold); margin-bottom: 14px; }
+
+/* Panel 7 — Close */
+.ch3-p-end { width: 66vw; background: var(--navy); }
+.ch3-end-inner { max-width: 44ch; display: flex; flex-direction: column; gap: 22px; }
+.ch3-end-line { font-size: clamp(24px, 2.4vw, 38px); line-height: 1.4; color: var(--ivory); }
+.ch3-end-mark { color: var(--gold); }
+
+@media (max-width: 768px) {
+  .ch3 { height: auto; overflow: visible; }
+  .ch3-sky-drift, .ch3-fg-drift, .ch3-horizon-line { display: none; }
+  .ch3-track { flex-direction: column; width: 100%; height: auto; }
+  .ch3-panel { width: 100%; height: auto; min-height: 76svh; padding: 56px var(--gutter); }
+  .ch3-p-vale { min-height: 85svh; padding: 0; }
+  .ch3-route-body, .ch3-desert-card, .ch3-runner-stage, .ch3-map-card, .ch3-video-wrap { width: 100%; }
+  .ch3-places { flex-wrap: wrap; }
+  .ch3-vale-head { padding-bottom: 18vh; }
+  .ch3-title { font-size: clamp(34px, 11.2vw, 54px); }
+}

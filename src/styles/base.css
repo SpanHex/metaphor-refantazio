@@ -1,0 +1,92 @@
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--ink); -webkit-text-size-adjust: 100%; font-synthesis: none; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--ink);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.is-loading { overflow: hidden; height: 100svh; }
+img { display: block; max-width: 100%; user-select: none; -webkit-user-drag: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+::selection { background: var(--gold); color: var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+.skip {
+  position: fixed; left: 12px; top: -80px; z-index: 1000;
+  background: var(--ivory); color: var(--ink); padding: 10px 16px;
+  font-family: var(--font-accent); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- type roles ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .88;
+  letter-spacing: -.012em;
+}
+.label {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(10px, .78vw, 13px);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.lit { font-family: var(--font-body); font-style: italic; }
+.jp { font-family: var(--font-japanese); font-weight: 400; letter-spacing: .08em; }
+
+/* masked char / word structures (display titles are pre-split in React so they never re-measure) */
+.tline { display: flex; flex-wrap: nowrap; white-space: nowrap; }
+.ch { display: block; overflow: hidden; padding: .12em .05em .08em; margin: -.12em -.05em -.08em; }
+.chi { display: block; will-change: transform; }
+.sp { display: block; width: .26em; flex: none; }
+.x-expand { display: inline-block; transform: scaleX(1.06); transform-origin: left center; }
+.wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* generic paper overlays (static, tiled, never animated) */
+.grain::after, .fibre::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
+  background: url("/assets/textures/paper-grain.webp") 0 0 / 512px 512px repeat; opacity: .55;
+}
+.fibre::after { background-image: url("/assets/textures/paper-fibre.webp"); background-size: 1024px 1024px; opacity: .35; }
+
+/* ---------- stage primitives ---------- */
+.stage { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
+.abs { position: absolute; inset: 0; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hair { position: absolute; background: var(--gold); }
+.mask { overflow: hidden; }
+
+/* wipe bars shared by transitions */
+.wipe { display: none; position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.wipe i { position: absolute; top: -5%; bottom: -5%; left: -12%; width: 124%; will-change: transform; }
+
+canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Lenis ---------- */
+html.lenis, html.lenis body { height: auto; }
+
+/* ---------- reduced motion: static, accessible compositions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+

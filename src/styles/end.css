@@ -1,0 +1,192 @@
+/* Epilogue, Archive and Footer */
+
+/* =========================================================
+   EPILOGUE
+========================================================= */
+.epi {
+  position: relative;
+  min-height: 105svh;
+  background: var(--navy);
+  color: var(--ink);
+  padding: clamp(96px, 14vh, 160px) var(--gutter) clamp(72px, 10vh, 120px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.epi-wash {
+  background: var(--parchment);
+  z-index: 1;
+}
+.epi-inner {
+  position: relative;
+  z-index: 4;
+  width: min(92vw, 1080px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4vh, 44px);
+  text-align: center;
+}
+.epi-kicker { color: var(--crimson); }
+.epi-frame {
+  width: 100%;
+  max-width: 1040px;
+  padding: 12px;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 155, 87, 0.55);
+  box-shadow: 0 28px 72px rgba(23, 25, 28, 0.14);
+}
+.epi-img { width: 100%; height: auto; }
+.epi-copy { max-width: 52ch; display: flex; flex-direction: column; gap: 8px; }
+.epi-words { font-size: clamp(20px, 2vw, 30px); line-height: 1.45; color: var(--ink); }
+.epi-mark { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px; }
+.epi-hair { position: static; width: 120px; height: 1px; }
+.epi-game { font-size: clamp(24px, 3vw, 44px); letter-spacing: 0.04em; color: var(--ink); }
+.epi-jp { font-size: clamp(13px, 1vw, 16px); color: rgba(23, 25, 28, 0.72); }
+
+/* =========================================================
+   THE ARCHIVE
+========================================================= */
+.arch {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(72px, 10vh, 128px) var(--gutter) clamp(88px, 14vh, 160px);
+  overflow: hidden;
+}
+.arch-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 36px;
+  margin-bottom: clamp(36px, 6vh, 72px);
+  border-bottom: 1px solid rgba(23, 25, 28, 0.16);
+}
+.arch-kicker { color: var(--crimson); margin-bottom: 8px; }
+.arch-title { font-size: clamp(44px, 7.2vw, 112px); color: var(--ink); }
+.arch-note { max-width: 38ch; font-size: clamp(16px, 1.15vw, 20px); color: rgba(23, 25, 28, 0.8); }
+
+.arch-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px) clamp(16px, 2.2vw, 34px);
+  align-items: center;
+}
+.arch-card {
+  position: relative;
+  grid-column: var(--col);
+  transform: rotate(var(--rot));
+  padding: 12px 12px 16px;
+  background: var(--ivory);
+  border: 1px solid rgba(23, 25, 28, 0.12);
+  box-shadow: 0 22px 48px rgba(23, 25, 28, 0.12);
+  will-change: transform;
+}
+.arch-tape {
+  position: absolute;
+  top: -8px;
+  width: 38px;
+  height: 14px;
+  background: rgba(197, 155, 87, 0.45);
+  z-index: 5;
+  pointer-events: none;
+}
+.arch-tape-l { left: 18px; transform: rotate(-6deg); }
+.arch-tape-r { right: 18px; transform: rotate(5deg); }
+
+.arch-frame { overflow: hidden; background: var(--navy); aspect-ratio: 16 / 10; }
+.arch-tall .arch-frame { aspect-ratio: 957 / 1080; }
+.arch-clip-in { width: 100%; height: 100%; will-change: transform; }
+.arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+.arch-card:hover .arch-img { transform: scale(1.04); }
+
+.arch-cap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.arch-plate { font-size: 10px; color: var(--crimson); }
+.arch-sub {
+  font-size: 15px;
+  color: rgba(23, 25, 28, 0.8);
+  transition: transform 0.4s var(--ease-out);
+}
+.arch-card:hover .arch-sub { transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  .arch-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .arch-card {
+    grid-column: 1 / -1;
+    transform: rotate(0deg);
+  }
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.ftr {
+  background: var(--ink);
+  color: var(--parchment);
+  padding: clamp(56px, 8vh, 96px) var(--gutter) clamp(40px, 6vh, 64px);
+  border-top: 1px solid rgba(197, 155, 87, 0.25);
+}
+.ftr-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.ftr-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ftr-brand { font-size: clamp(28px, 3.6vw, 52px); color: var(--ivory); }
+.ftr-sub { color: var(--gold); margin-top: 4px; }
+.ftr-top-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(197, 155, 87, 0.45);
+  color: var(--ivory);
+  transition: border-color 0.25s, color 0.25s;
+}
+.ftr-top-btn:hover { border-color: var(--gold); color: var(--gold); }
+.ftr-disclaimer {
+  max-width: 72ch;
+  font-size: 15px;
+  color: rgba(241, 235, 221, 0.72);
+  line-height: 1.6;
+}
+.ftr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 249, 238, 0.12);
+  font-size: 10px;
+  color: var(--paper);
+}
+.ftr-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ftr-links a:hover { color: var(--gold); }
